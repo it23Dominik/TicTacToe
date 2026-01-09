@@ -7,6 +7,8 @@ public class TicTacToe {
 
         Scanner scanner = new Scanner(System.in);
 
+        char currentPlayer = 'X';
+        boolean run = true;
         char[] board = {
            ' ',' ',' ',
            ' ',' ',' ',
@@ -19,9 +21,9 @@ public class TicTacToe {
             printPositions();
 
 
-        while (true) {
+        while (run) {
             printBoard(board);
-            System.out.print("Player X, enter position (1-9): ");
+            System.out.print("Player " + currentPlayer + ", enter position (1-9): ");
 
             if (!scanner.hasNextInt()){
                 System.out.println("Invalid Input");
@@ -40,8 +42,15 @@ public class TicTacToe {
                 System.out.println("Position already taken");
                 continue;
             }
-            board[position - 1] = 'X';
+            board[position - 1] = currentPlayer;
 
+            if (checkWin(board, currentPlayer)) {
+                printBoard(board);
+                System.out.println("Player " + currentPlayer + " wins!");
+                run = false;
+            } else {
+                currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
+            }
         }
 
         }
@@ -53,6 +62,18 @@ public class TicTacToe {
             System.out.println("---+---+---");
             System.out.println(" 7 | 8 | 9");
             System.out.println();
+        }
+
+        static boolean checkWin(char [] b, char p){
+            return
+                (b[0] == p && b[1] == p && b[2] == p) ||
+                (b[3] == p && b[4] == p && b[5] == p) ||
+                (b[6] == p && b[7] == p && b[8] == p) ||
+                (b[0] == p && b[3] == p && b[6] == p) ||
+                (b[1] == p && b[4] == p && b[7] == p) ||
+                (b[2] == p && b[5] == p && b[8] == p) ||
+                (b[0] == p && b[4] == p && b[8] == p) ||
+                (b[2] == p && b[4] == p && b[6] == p);
         }
 
         static void printBoard(char[] b) {
